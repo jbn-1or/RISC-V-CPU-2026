@@ -312,12 +312,12 @@ module core_ooo (
     always_ff @(posedge clock) begin
         if (reset) begin
             flush_r <= '0;
-        end else if (b_i && b_mispred) begin
-            flush_r.valid <= 1'b1;
+        end else begin
+            flush_r.valid <= b_i && b_mispred;
+            // Payload is consumed only when valid. Updating it every cycle
+            // avoids a late misprediction-dependent register enable.
             flush_r.pc    <= b_taken ? b_tgt : (b_insn.pc + 32'd4);
             flush_r.rob   <= b_rob;
-        end else begin
-            flush_r.valid <= 1'b0;
         end
     end
 

@@ -1,3 +1,5 @@
+这是上一轮逻辑简化的历史记录；当前指标和验证见 [validation.md](validation.md)，后续提频见 [frequency-simple-2026-10-25.md](frequency-simple-2026-10-25.md)。
+
 **逻辑简化与可读性复查（2026-10-25）**
 
 本轮保留两个局部改动，生产 RTL 共减少 24 行、非空非注释代码减少 23 行。默认参数、发射策略、流水线时序和官方框架保持原有配置。改动前工作区及源码副本保存在 `build/readability_20261025/baseline/`。
